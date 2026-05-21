@@ -1,0 +1,20 @@
+# Cache aturan untuk Cloudflare Pages.
+# File model di-hash di nama; aman cache forever.
+/model/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=2592000
+
+/js/*
+  Cache-Control: public, max-age=2592000
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+# HTML sebaiknya selalu fresh agar update terlihat.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
